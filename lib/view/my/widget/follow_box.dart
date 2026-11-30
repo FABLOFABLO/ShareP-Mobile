@@ -58,6 +58,7 @@ class _FollowBoxState extends ConsumerState<FollowBox> {
       } else {
         await follow(widget.userId);
       }
+      await ref.read(myProfileProvider.notifier).getMyProfile();
 
       if (!mounted) return;
       setState(() {
@@ -71,12 +72,8 @@ class _FollowBoxState extends ConsumerState<FollowBox> {
       }
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('팔로우 불러오기에 실패했습니다.')));
       showToast(false, '팔로우 상태 변경에 실패했습니다.', context);
     } finally {
-      await ref.read(myProfileProvider.notifier).getMyProfile();
       if (mounted) {
         setState(() => _isUpdatingFollow = false);
       }
@@ -100,9 +97,12 @@ class _FollowBoxState extends ConsumerState<FollowBox> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              TextButton(onPressed: () => context.push(
-        '/profile?userId=${widget.userId}&isAuthor=${_isMine}',
-        ), child: Text(widget.userName, style: AppTextStyles.body3,)),
+              TextButton(
+                onPressed: () => context.push(
+                  '/profile?userId=${widget.userId}&isAuthor=${_isMine}',
+                ),
+                child: Text(widget.userName, style: AppTextStyles.body3),
+              ),
               const Spacer(),
               _isMine
                   ? const SizedBox(
