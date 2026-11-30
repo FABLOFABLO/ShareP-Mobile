@@ -5,6 +5,7 @@ import 'package:share_prompt/common/components/bottom_button.dart';
 import 'package:share_prompt/common/components/sharep_text_field.dart';
 import 'package:share_prompt/common/constants/app_assets.dart';
 import 'package:share_prompt/common/constants/app_color.dart';
+import 'package:share_prompt/common/utils/show_toast.dart';
 import 'package:share_prompt/providers/auth_provider.dart';
 
 class SignUpPage extends ConsumerStatefulWidget {
@@ -52,11 +53,11 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
     final id = _idController.text.trim();
     final password = _passwordController.text;
 
-    if (id.isEmpty || password.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('아이디와 비밀번호를 입력해주세요.')));
+    if (id.isEmpty) {
+      showToast(false, '아이디를 입력해주세요.', context);
       return;
+    } else if (password.isEmpty) {
+      showToast(false, '비밀번호를 입력해주세요.', context);
     }
 
     try {
@@ -66,9 +67,7 @@ class _SignUpPageState extends ConsumerState<SignUpPage> {
       context.go('/login');
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('회원가입에 실패했습니다. 다시 확인해주세요.')));
+      showToast(false, '아이디 5~30자 비밀번호 8~30자 (영숫자)', context);
     }
   }
 

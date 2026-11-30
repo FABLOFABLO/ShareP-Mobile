@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_prompt/common/utils/show_toast.dart';
 import 'package:share_prompt/providers/follow_provider.dart';
 import 'package:share_prompt/providers/prompt_detail_provider.dart';
 import 'package:share_prompt/view/home/widget/prompt_context.dart';
@@ -50,9 +51,7 @@ class _PromptDetailPageState extends ConsumerState<PromptDetailPage> {
       await ref.read(myProfileProvider.notifier).getMyProfile();
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('좋아요 변경에 실패했습니다.')));
+      showToast(false, '좋아요 상태 변경이 실패했습니다.', context);
     } finally {
       if (mounted) {
         setState(() => _isUpdatingLike = false);
@@ -75,9 +74,7 @@ class _PromptDetailPageState extends ConsumerState<PromptDetailPage> {
     } catch (error) {
       if (!mounted) return;
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('프롬프트 삭제에 실패했습니다.')));
+      showToast(false, '프롬프트 삭제에 실패했습니다.', context);
     }
   }
 
@@ -116,9 +113,7 @@ class _PromptDetailPageState extends ConsumerState<PromptDetailPage> {
       }
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('팔로우 불러오기에 실패했습니다.')));
+      showToast(false, '팔로우 상태 변경에 실패했습니다.', context);
     } finally {
       if (mounted) {
         setState(() => _isUpdatingFollow = false);

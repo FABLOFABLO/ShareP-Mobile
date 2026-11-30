@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_prompt/common/constants/app_color.dart';
 import 'package:share_prompt/common/constants/app_text_style.dart';
+import 'package:share_prompt/common/utils/show_toast.dart';
 import 'package:share_prompt/providers/follow_provider.dart';
 import 'package:share_prompt/providers/follower_provider.dart';
 import 'package:share_prompt/providers/following_provider.dart';
@@ -95,9 +96,7 @@ class _ProflieCardState extends ConsumerState<ProfileCard> {
       }
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('팔로우 불러오기에 실패했습니다.')));
+      showToast(false, '팔로우 상태 변경에 실패했습니다.', context);
     } finally {
       await _loadFollowList(widget.userId);
       if (mounted) {

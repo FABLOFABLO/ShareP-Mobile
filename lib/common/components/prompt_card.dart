@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:share_prompt/common/components/prompt_tag.dart';
 import 'package:share_prompt/common/constants/app_color.dart';
 import 'package:share_prompt/common/constants/app_text_style.dart';
+import 'package:share_prompt/common/utils/show_toast.dart';
 import 'package:share_prompt/services/services/prompt_service.dart';
 
 class PromptCard extends StatefulWidget {
@@ -82,9 +83,7 @@ class _PromptCardState extends State<PromptCard> {
       }
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('좋아요 변경에 실패했습니다.')));
+      showToast(false, '좋아요 상태 변경에 실패했습니다.', context);
     } finally {
       if (mounted) {
         setState(() => _isUpdatingLike = false);

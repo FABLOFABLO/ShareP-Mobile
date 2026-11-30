@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_prompt/common/utils/show_toast.dart';
 import 'package:share_prompt/view/home/widget/tag_grid.dart';
 import 'package:share_prompt/common/components/bottom_button.dart';
 import 'package:share_prompt/common/components/default_app_bar.dart';
@@ -32,10 +33,17 @@ class _PromptPostPageState extends ConsumerState<PromptPostPage> {
     final prompt = _promptController.text.trim();
     final tag = _selectedTag;
 
-    if (title.isEmpty || description.isEmpty || prompt.isEmpty || tag == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('모든 항목과 태그를 입력해 주세요.')));
+    if (title.isEmpty) {
+      showToast(false, '제목을 입력해주세요', context);
+      return;
+    } else if (prompt.isEmpty) {
+      showToast(false, '프롬프트를 입력해주세요.', context);
+      return;
+    } else if (description.isEmpty) {
+      showToast(false, '설명을 입력해주세요.', context);
+      return;
+    } else if (tag == null) {
+      showToast(false, '태그를 골라주세요.', context);
       return;
     }
 
@@ -54,16 +62,12 @@ class _PromptPostPageState extends ConsumerState<PromptPostPage> {
 
       await ref.read(myProfileProvider.notifier).getMyProfile();
 
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('프롬프트를 게시했습니다.')));
+      showToast(false, '프롬프트를 게시했습니다.', context);
       context.pop();
     } catch (error, stackTrace) {
       if (!mounted) return;
-      debugPrint('프롬프트 게시 실패: $error, 경로: $stackTrace');
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('프롬프트 게시에 실패했습니다.')));
+      debugPrint('프롬프트 게시 실패: $error,  경로: $stackTrace');
+      showToast(false, '프롬프트 게시에 실패하였습니다.', context);
     }
   }
 

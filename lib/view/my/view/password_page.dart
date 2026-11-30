@@ -5,6 +5,7 @@ import 'package:share_prompt/common/components/bottom_button.dart';
 import 'package:share_prompt/common/components/default_app_bar.dart';
 import 'package:share_prompt/common/components/sharep_text_field.dart';
 import 'package:share_prompt/common/constants/app_color.dart';
+import 'package:share_prompt/common/utils/show_toast.dart';
 import 'package:share_prompt/providers/auth_provider.dart';
 
 class PasswordPage extends ConsumerStatefulWidget {
@@ -33,26 +34,24 @@ class _PasswordPageState extends ConsumerState<PasswordPage> {
     final currentPassword = _nowPwController.text.trim();
     final newPassword = _wantPwController.text.trim();
 
-    if (currentPassword.isEmpty || newPassword.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('비밀번호를 입력해주세요.')));
+    if (currentPassword.isEmpty) {
+      showToast(false, '이전 비밀번호를 입력해주세요.', context);
       return;
+    } else if (newPassword.isEmpty) {
+      showToast(false, '새 비밀번호를 입력해주세요.', context);
     }
     try {
       await ref
           .read(authProvider.notifier)
           .changePassword(
-        currentPassword: currentPassword,
-        newPassword: newPassword,
-      );
+            currentPassword: currentPassword,
+            newPassword: newPassword,
+          );
       if (!mounted) return;
       context.go('/my');
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('비밀번호 변경에 실패했습니다. 다시 확인해주세요.')),
-      );
+      showToast(false, '비밀번호 변경이 실패하였습니다. 다시 시도해주세요.', context);
     }
   }
 

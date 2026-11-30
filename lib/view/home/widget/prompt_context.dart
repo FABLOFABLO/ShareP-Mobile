@@ -7,6 +7,7 @@ import 'package:share_prompt/common/components/prompt_tag.dart';
 import 'package:share_prompt/common/constants/app_assets.dart';
 import 'package:share_prompt/common/constants/app_color.dart';
 import 'package:share_prompt/common/constants/app_text_style.dart';
+import 'package:share_prompt/common/utils/show_toast.dart';
 
 class PromptContext extends StatefulWidget {
   final String prompt;
@@ -19,11 +20,9 @@ class PromptContext extends StatefulWidget {
 }
 
 class _PromptContextState extends State<PromptContext> {
-  final FToast fToast = FToast();
-
-  void showToast() {
+  void showToast(bool isSave) {
     fToast.showToast(
-      child: Platform.isAndroid
+      child: isSave && Platform.isAndroid
           ? Container()
           : Container(
               height: 80,
@@ -66,7 +65,6 @@ class _PromptContextState extends State<PromptContext> {
   @override
   void initState() {
     super.initState();
-    fToast.init(context);
   }
 
   @override
@@ -92,7 +90,7 @@ class _PromptContextState extends State<PromptContext> {
               const Spacer(),
               GestureDetector(
                 onTap: () {
-                  showToast();
+                  showToast(true);
                   Clipboard.setData(ClipboardData(text: widget.prompt));
                 },
                 child: SvgPicture.asset(AppAssets.copy),

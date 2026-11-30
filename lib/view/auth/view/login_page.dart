@@ -5,8 +5,8 @@ import 'package:share_prompt/common/components/bottom_button.dart';
 import 'package:share_prompt/common/components/sharep_text_field.dart';
 import 'package:share_prompt/common/constants/app_assets.dart';
 import 'package:share_prompt/common/constants/app_color.dart';
+import 'package:share_prompt/common/utils/show_toast.dart';
 import 'package:share_prompt/providers/auth_provider.dart';
-
 
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
@@ -26,26 +26,22 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     final id = _idController.text.trim();
     final password = _passwordController.text;
 
-    if (id.isEmpty || password.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('아이디와 비밀번호를 입력해주세요.')),
-      );
+    if (id.isEmpty) {
+      showToast(false, '아이디를 입력해주세요.', context);
+      return;
+    } else if (password.isEmpty) {
+      showToast(false, '비밀번호를 입력해주세요.', context);
       return;
     }
 
     try {
-      await ref.read(authProvider.notifier).login(
-        id: id,
-        password: password,
-      );
+      await ref.read(authProvider.notifier).login(id: id, password: password);
 
       if (!mounted) return;
       context.go('/home');
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('로그인에 실패했습니다. 다시 확인해주세요.')),
-      );
+      showToast(false, '아이디나 비밀번호가 올바르지 않습니다.', context);
     }
   }
 
@@ -71,7 +67,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
             builder: (context, constraints) {
               return SingleChildScrollView(
                 keyboardDismissBehavior:
-                ScrollViewKeyboardDismissBehavior.onDrag,
+                    ScrollViewKeyboardDismissBehavior.onDrag,
                 child: ConstrainedBox(
                   constraints: BoxConstraints(minHeight: constraints.maxHeight),
                   child: IntrinsicHeight(
@@ -137,7 +133,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           BottomButton(
                             text: isLoading ? '로그인 중...' : '로그인하기',
                             color: AppColor.primary,
-                            onTap: _handleLogin
+                            onTap: _handleLogin,
                           ),
                           const SizedBox(height: 20),
                         ],

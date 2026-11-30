@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:share_prompt/common/networks/dio_provider.dart';
 import 'package:timeago/timeago.dart' as timeago;
 import 'common/router/router.dart';
+import 'package:share_prompt/common/utils/show_toast.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,7 +31,15 @@ class MyApp extends StatelessWidget {
           data: MediaQuery.of(
             context,
           ).copyWith(textScaler: TextScaler.noScaling),
-          child: child!,
+          child: FToastBuilder()(
+            context,
+            Builder(
+              builder: (toastContext) {
+                fToast.init(toastContext);
+                return child!;
+              },
+            ),
+          ),
         );
       },
       debugShowCheckedModeBanner: false,

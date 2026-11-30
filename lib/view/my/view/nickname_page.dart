@@ -5,6 +5,7 @@ import 'package:share_prompt/common/components/bottom_button.dart';
 import 'package:share_prompt/common/components/default_app_bar.dart';
 import 'package:share_prompt/common/components/sharep_text_field.dart';
 import 'package:share_prompt/common/constants/app_color.dart';
+import 'package:share_prompt/common/utils/show_toast.dart';
 import 'package:share_prompt/providers/auth_provider.dart';
 import 'package:share_prompt/providers/my_profile_provider.dart';
 
@@ -30,25 +31,19 @@ class _NicknamePageState extends ConsumerState<NicknamePage> {
     final nickName = _wantNicknameController.text.trim();
 
     if (nickName.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('닉네임을 입력해주세요.')));
+      showToast(false, '닉네임을 입력해주세요.', context);
       return;
     }
     try {
       await ref.read(authProvider.notifier).changeNickName(nickName: nickName);
     } catch (_) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('닉네임 변경이 실패하였습니다. 다시 확인해 주세요.')),
-      );
+      showToast(false, '닉네임 변경에 실패하였습니다. 다시 시도해주세요.', context);
       return;
     }
     try {
       await ref.read(myProfileProvider.notifier).getMyProfile();
     } catch (_) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('마이페이지를 불러오는데 실패하였습니다. 다시 확인해 주세요.')),
-      );
+      showToast(false, '마이페이지를 불러오는데 실패하였습니다. 다시 확인해 주세요.', context);
     }
     if (!mounted) return;
     context.go('/my');
