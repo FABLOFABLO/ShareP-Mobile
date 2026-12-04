@@ -128,7 +128,7 @@ class _ProflieCardState extends ConsumerState<ProfileCard> {
                 children: widget.isProfile
                     ? [
                         Text(widget.name, style: AppTextStyles.title3),
-                        const SizedBox(width: 15),
+                        const SizedBox(width: 13),
                         GestureDetector(
                           onTap: _isUpdatingFollow ? null : _toggleFollow,
                           child: Container(

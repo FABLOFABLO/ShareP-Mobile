@@ -13,7 +13,9 @@ class FollowerNotifier extends StateNotifier<AsyncValue<FollowerListModel>> {
   FollowerNotifier() : super(const AsyncLoading());
 
   Future<void> getFollowerList(int userId) async {
-    state = const AsyncLoading();
+    if (!state.hasValue) {
+      state = const AsyncLoading();
+    }
 
     try {
       final followerList = await follow_service.getFollowerList(userId);
